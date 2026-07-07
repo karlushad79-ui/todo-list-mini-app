@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Список задач</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    margin: 0;
+  }
+  .app {
+    background: white;
+    width: 350px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  h1 {
+    font-size: 20px;
+    text-align: center;
+    margin-bottom: 15px;
+  }
+  .input-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+  input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+  }
+  button {
+    padding: 8px 12px;
+    border: none;
+    background: #4a90e2;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover {
+    background: #357abd;
+  }
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  li {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px;
+    border-bottom: 1px solid #eee;
+  }
+  li span {
+    cursor: pointer;
+  }
+  li.done span {
+    text-decoration: line-through;
+    color: #999;
+  }
+  .delete-btn {
+    background: #e74c3c;
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+  .delete-btn:hover {
+    background: #c0392b;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <h1>Список задач</h1>
+  <div class="input-row">
+    <input type="text" id="taskInput" placeholder="Новая задача...">
+    <button onclick="addTask()">Добавить</button>
+  </div>
+  <ul id="taskList"></ul>
+</div>
+
+<script>
+  function addTask() {
+    const input = document.getElementById('taskInput');
+    const text = input.value.trim();
+    if (text === '') return;
+
+    const li = document.createElement('li');
+
+    const span = document.createElement('span');
+    span.textContent = text;
+    span.onclick = () => li.classList.toggle('done');
+
+    const delBtn = document.createElement('button');
+    delBtn.textContent = 'Удалить';
+    delBtn.className = 'delete-btn';
+    delBtn.onclick = () => li.remove();
+
+    li.appendChild(span);
+    li.appendChild(delBtn);
+    document.getElementById('taskList').appendChild(li);
+
+    input.value = '';
+    input.focus();
+  }
+
+  document.getElementById('taskInput').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') addTask();
+  });
+</script>
+
+</body>
+</html>
