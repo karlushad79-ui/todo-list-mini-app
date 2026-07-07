@@ -27,7 +27,18 @@
   .input-row {
     display: flex;
     gap: 8px;
+    margin-bottom: 8px;
+  }
+  .back-row {
     margin-bottom: 15px;
+  }
+  .back-btn {
+    background: #95a5a6;
+    font-size: 13px;
+    padding: 6px 10px;
+  }
+  .back-btn:hover {
+    background: #7f8c8d;
   }
   input {
     flex: 1;
@@ -83,6 +94,9 @@
     <input type="text" id="taskInput" placeholder="Новая задача...">
     <button onclick="addTask()">Добавить</button>
   </div>
+  <div class="back-row">
+    <button class="back-btn" onclick="goBack()">← Назад</button>
+  </div>
   <ul id="taskList"></ul>
 </div>
 
@@ -114,6 +128,13 @@
   document.getElementById('taskInput').addEventListener('keypress', function(e) {
     if (e.key === 'Enter') addTask();
   });
+
+  function goBack() {
+    const input = document.getElementById('taskInput');
+    input.value = '';
+    input.blur();
+    document.getElementById('taskList').scrollIntoView({ behavior: 'smooth' });
+  }
 </script>
 
 </body>
